@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Sayang - KISS KILL 💜💖</title>
+    <style>
+        /* ================= COLOR PALETTE & BASE ================= */
+        :root {
+            --bg-dark: #121026;       /* Ungu gelap pekat */
+            --panel-purple: #1b163d;  /* Ungu panel */
+            --accent-pink: #ff2a75;   /* Hot Pink menyala */
+            --soft-pink: #ff8ebb;     /* Pink lembut */
+            --indigo-blue: #2d266f;   /* Kombinasi ungu navy */
+            --text-white: #ffffff;
+            --text-muted: #b9b5db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 42, 117, 0.2) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            z-index: 1;
+        }
+
+        /* ================= MAIN CONTAINER (BENTO LAYOUT) ================= */
+        .confession-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .confession-container { grid-template-columns: 1fr; }
+        }
+
+        .bento-card {
+            background: var(--panel-purple);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ================= LEFT SIDE: DECORATION & LAYERING ================= */
+        .left-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-card-top {
+            background: var(--text-white);
+            color: #000;
+            border-radius: 35px 35px 4px 35px;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 90px;
+            height: 90px;
+            background: var(--accent-pink);
+            border-radius: 30px 10px 30px 30px;
+            transform: rotate(-5deg);
+            overflow: hidden;
+            border: 3px solid var(--bg-dark);
+            flex-shrink: 0;
+            box-shadow: 0 8px 16px rgba(255, 42, 117, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--bg-dark);
+        }
+
+        .badge-pink {
+            background: var(--accent-pink);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .layered-card-wrapper {
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .back-layer-card {
+            background: var(--accent-pink);
+            height: 120px;
+            border-radius: 24px;
+            padding: 15px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .front-layer-card {
+            background: var(--indigo-blue);
+            border-radius: 30px 4px 30px 30px;
+            padding: 25px;
+            position: absolute;
+            top: 45px;
+            left: 15px;
+            width: calc(100% - 30px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .front-layer-card p {
+            color: var(--text-white);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .spotify-widget {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 80px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .track-info h4 { font-size: 14px; color: var(--soft-pink); }
+        .track-info p { font-size: 11px; color: var(--text-muted); }
+
+        /* ================= RIGHT SIDE: THE MAIN QUESTION ================= */
+        .panel-question {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(185deg, var(--panel-purple) 0%, #151030 100%);
+            border: 2px solid rgba(255, 42, 117, 0.15);
+        }
+
+        .heart-icon-glow {
+            font-size: 60px;
+            animation: beat 1.2s infinite;
+            filter: drop-shadow(0 0 20px var(--accent-pink));
+            margin-bottom: 25px;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .panel-question h1 {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .panel-question h1 span {
+            color: var(--accent-pink);
+            background: linear-gradient(to right, var(--accent-pink), var(--soft-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .panel-question .question-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* ================= BUTTONS & INTERACTION ================= */
+        .action-box {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+            position: relative;
+            height: 50px;
+        }
+
+        .btn-decision {
+            padding: 12px 35px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-mau {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 42, 117, 0.4);
+        }
+
+        .btn-mau:hover {
+            transform: scale(1.05);
+            background: #ff4185;
+            box-shadow: 0 8px 25px rgba(255, 42, 117, 0.6);
+        }
+
+        .btn-gamau {
+            background: #282154;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        /* ================= SUCCESS POPUP OVERLAY ================= */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(18, 16, 38, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .chat-bubble-popup {
+            background: var(--accent-pink);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            border-bottom-right-radius: 2px;
+            font-size: 22px;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(255, 42, 117, 0.4);
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: bounce 0.4s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confession-container">
+        <!-- SISI KIRI -->
+        <div class="left-grid">
+            <div class="profile-card-top">
+                <div class="photo-frame">
+                    <img src="577c7651df9a571f569d8edbeeddf170.jpg" alt="Foto Bella">
+                </div>
+                <div class="profile-info">
+                    <span class="badge-pink">✨ SPECIAL FOR YOU</span>
+                    <h2>HALLOO PRINCESSS</h2>
+                </div>
+            </div>
+
+            <div class="layered-card-wrapper">
+                <div class="back-layer-card">💌 MINE?</div>
+                <div class="front-layer-card">
+                    <p>
+                        "Dari sekian banyak hal random di dunia ini, kamu adalah hal favorit yang selalu pengen aku jagain terus. Jadi... mau kan naik level dari sekadar sayang-sayangan jadi pacar resmi aku? 🥰"
+                    </p>
+                </div>
+            </div>
+
+            <div class="spotify-widget">
+                <div class="track-info">
+                    <h4>Current Theme Song:</h4>
+                    <p>Mocca - I Remember 🎵</p>
+                </div>
+                <div style="color: var(--accent-pink); font-size: 20px;">▶️</div>
+            </div>
+        </div>
+
+        <!-- SISI KANAN -->
+        <div class="bento-card panel-question">
+            <div class="heart-icon-glow">💖</div>
+            <h1>Will You<br><span>Be My Girlfriend?</span></h1>
+            <p class="question-desc">
+                Tekan tombol di bawah dengan jujur ya sayang! Pikirkan baik-baik karena pilihanmu menentukan masa depan kebahagiaan kita berdua.
+            </p>
+
+            <div class="action-box">
+                <button class="btn-decision btn-mau" onclick="tampilkanSukses()">MAU! 👑</button>
+                <button class="btn-decision btn-gamau" id="btnNo" onmouseover="hindariTombol()">Gak Mau ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP SUKSES -->
+    <div class="success-overlay" id="popupSukses">
+        <div style="text-align: center;">
+            <div class="chat-bubble-popup">Ehh... Maksudnya:</div>
+            <h1 style="color: var(--soft-pink); font-size: 40px; font-weight: 900; margin-bottom: 30px;">I LOVE YOU SO MUCH! 💖✨</h1>
+            <button class="btn-decision btn-mau" onclick="kirimKeWhatsApp()">Hubungi Pawangmu Now ➔</button>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        function hindariTombol() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 50);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            btnNo.style.zIndex = '9999';
+        }
+
+        function tampilkanSukses() {
+            document.getElementById('popupSukses').style.display = 'flex';
+        }
+
+        function kirimKeWhatsApp() {
+            // Nomor yang sudah diperbarui sesuai permintaanmu
+            const nomorKamu = ""; 
+            const pesan = "IYESSS AKU MAU JADI PACAR KAMU! 💖✨";
+            window.open(`https://api.whatsapp.com/send?phone=${nomorKamu}&text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
